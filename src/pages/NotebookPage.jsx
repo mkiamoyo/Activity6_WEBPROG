@@ -19,9 +19,8 @@ function NotebookPage({ notes, onSaveNote, onDeleteNote }) {
     <div className="min-h-screen bg-white px-5 pb-16 pt-3 max-[500px]:px-3">
       <div className="mx-auto max-w-[1100px]">
         <header className="mb-3 flex items-center justify-between">
-          <Link to="/home" aria-label="CraveFinds home" className="flex items-end">
-            <Logo />
-            <span className="mb-3 text-[8px] text-cf-muted">Home</span>
+          <Link to="/home" aria-label="CraveFinds home">
+            <Logo homeLabel />
           </Link>
           <div className="flex items-center gap-3 text-[26px] text-cf-brown max-[500px]:gap-1.5">
             <Link to="/profile" title="Profile" aria-label="Profile" className="flex h-10 w-10 items-center justify-center hover:text-cf-orange">

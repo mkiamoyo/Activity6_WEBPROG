@@ -1,5 +1,6 @@
 import Logo from './Logo'
 import Newsletter from './Newsletter'
+import { Link } from './Router'
 
 function Footer({ links }) {
   return (
@@ -15,9 +16,9 @@ function Footer({ links }) {
 
       <div className="mb-8 flex flex-wrap justify-center gap-[30px] max-[500px]:gap-[18px]">
         {links.map((link) => (
-          <a key={link.label} href={link.href} className="text-[11px] text-cf-brown transition-colors hover:text-cf-orange">
+          <Link key={link.label} to={link.to} className="text-[11px] text-cf-brown transition-colors hover:text-cf-orange">
             {link.label}
-          </a>
+          </Link>
         ))}
       </div>
 

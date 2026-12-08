@@ -1,38 +1,39 @@
 import { useState } from 'react'
 import Logo from './Logo'
+import NotificationBell from './NotificationBell'
+import { Link } from './Router'
 
 const links = [
-  { label: 'Home', href: '#top' },
-  { label: 'Categories', href: '#categories' },
-  { label: 'Dishes', href: '#dishes' },
-  { label: 'Surprise Me', href: '#surprise' },
+  { label: 'Home', to: '/home' },
+  { label: 'Dishes', to: '/dishes' },
+  { label: 'Surprise Me', to: '/surprise' },
 ]
 
-function Navbar({ favoritesCount, onShowFavorites }) {
+function Navbar({ favoritesCount, onShowFavorites, current }) {
   // Toggle state: controls the mobile menu.
   const [menuOpen, setMenuOpen] = useState(false)
 
   return (
     <header className="sticky top-0 z-50 bg-white shadow-[0_2px_12px_rgba(48,42,37,0.06)]">
       <div className="mx-auto flex h-[75px] max-w-[1400px] items-center justify-between px-3 sm:px-8">
-        <a href="#top" aria-label="CraveFinds home">
+        <Link to="/home" aria-label="CraveFinds home">
           <Logo />
-        </a>
+        </Link>
 
         {/* Desktop links */}
         <nav className="hidden items-center gap-8 md:flex" aria-label="Main">
           {links.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="text-sm text-cf-brown transition-colors hover:text-cf-orange"
+            <Link
+              key={link.to}
+              to={link.to}
+              className={`text-sm transition-colors hover:text-cf-orange ${current === link.to ? 'font-semibold text-cf-orange' : 'text-cf-brown'}`}
             >
               {link.label}
-            </a>
+            </Link>
           ))}
         </nav>
 
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-2 sm:gap-3">
           {/* Saved dishes counter */}
           <button
             type="button"
@@ -48,6 +49,15 @@ function Navbar({ favoritesCount, onShowFavorites }) {
               </span>
             )}
           </button>
+          <NotificationBell className="text-cf-brown max-[500px]:text-lg" />
+          <Link
+            to="/profile"
+            title="Profile"
+            aria-label="Profile"
+            className="flex h-9 w-9 items-center justify-center text-[22px] text-cf-brown transition hover:scale-110 hover:text-cf-orange max-[500px]:text-lg"
+          >
+            <i className="fa-regular fa-circle-user" />
+          </Link>
 
           {/* Mobile menu toggle */}
           <button
@@ -65,14 +75,14 @@ function Navbar({ favoritesCount, onShowFavorites }) {
       {menuOpen && (
         <nav className="border-t border-cf-sand bg-white px-5 pb-4 md:hidden" aria-label="Mobile">
           {links.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
+            <Link
+              key={link.to}
+              to={link.to}
               onClick={() => setMenuOpen(false)}
               className="block border-b border-cf-sand py-3 text-sm text-cf-brown last:border-0 hover:text-cf-orange"
             >
               {link.label}
-            </a>
+            </Link>
           ))}
         </nav>
       )}

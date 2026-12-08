@@ -15,8 +15,10 @@ export const popularSearches = [
   'Mango',
 ]
 
+export const cravingOptions = ['Desserts', 'Pasta', 'Main Course']
+
 export const footerLinks = [
-  { label: 'Home', href: '#top' },
-  { label: 'Explore Dishes', href: '#dishes' },
-  { label: 'Surprise Me', href: '#surprise' },
+  { label: 'Home', to: '/home' },
+  { label: 'Explore Dishes', to: '/dishes' },
+  { label: 'Surprise Me', to: '/surprise' },
 ]

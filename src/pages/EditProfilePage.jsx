@@ -35,7 +35,7 @@ function EditProfilePage({ profile, onSave }) {
   return (
     <ProfileShell title="Edit Profile Details" backTo="/profile">
       <form onSubmit={handleSubmit} noValidate className="flex items-start gap-9 px-6 max-md:flex-col max-md:items-center max-md:px-0">
-        <div className="relative shrink-0 md:-mt-24">
+        <div className="relative shrink-0 md:mt-2">
           <img src={draft.photo} alt="Profile preview" className="h-[175px] w-[175px] rounded-full border-4 border-[#a9b86b] object-cover" />
           <label
             htmlFor="photo"

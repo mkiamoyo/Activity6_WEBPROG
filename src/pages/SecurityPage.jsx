@@ -101,7 +101,7 @@ function SecurityPage({ profile }) {
   // Live security score: 25% each for email, phone, passkey, strong password.
   const score =
     25 + (profile.phone ? 25 : 0) + (savedPasskey || passkey.trim() ? 25 : 0) + (passed === 4 ? 25 : 0)
-  const level = score >= 100 ? 'Fort Knox' : score >= 75 ? 'Looking good' : score >= 50 ? 'Getting there' : 'Needs love'
+  const level = score >= 100 ? 'Fully protected' : score >= 75 ? 'Looking good' : score >= 50 ? 'Getting there' : 'Needs love'
 
   const handleSubmit = (e) => {
     e.preventDefault()

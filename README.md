@@ -27,6 +27,7 @@ Routing uses a tiny History-API router (`src/components/Router.jsx`: `Link`, `na
 | `/home` | HomePage (homepage.html) |
 | `/dishes?category=Pasta` | DishesPage (dishes, maindishes, pasta, desserts, drinks.html) |
 | `/surprise` | SurprisePage (surpriseme.html) |
+| `/notebook` | NotebookPage (Figma notebook design) |
 | `/profile`, `/profile/edit` | ProfilePage, EditProfilePage |
 | `/settings`, `/settings/security`, `/settings/communications`, `/settings/ads` | Settings pages |
 
@@ -60,4 +61,9 @@ They are rendered with `.map()` and a unique `key` (the dish `id`) in `DishExplo
 7. Recipe modal open/close (`activeDish`).
 8. Login / signup / edit-profile / security forms with validation, a multi-step forgot-password flow,
    settings toggle switches, profile "My Notebook" (shows saved dishes) and notification bell dropdown.
-Favorites and the profile are lifted to `App.jsx` so every page shares them.
+9. **Notebook** (`/notebook`): hearting a dish automatically adds a recipe card; cards can be edited,
+   deleted, or created by hand (`NoteModal`). Saved in `localStorage`, so notes survive a refresh.
+10. **Playable YouTube videos** under each recipe's cooking steps (`VideoPlayer`, click-to-play, no redirect).
+11. **Surprise Me** slot-machine shuffle animation (dishes flash by, slow down, then pop in).
+The Notebook state, favorites and profile are lifted to `App.jsx` so every page shares them.
+Price and time values on the notebook cards are rough estimates.

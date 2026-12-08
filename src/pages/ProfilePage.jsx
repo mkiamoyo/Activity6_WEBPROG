@@ -1,8 +1,6 @@
-import { useState } from 'react'
 import ProfileShell from '../components/ProfileShell'
 import NotificationBell from '../components/NotificationBell'
 import { Link } from '../components/Router'
-import { dishes } from '../data/dishes'
 
 function DetailRow({ icon, label, value }) {
   return (
@@ -16,10 +14,7 @@ function DetailRow({ icon, label, value }) {
   )
 }
 
-function ProfilePage({ profile, favoriteIds, onToggleFavorite }) {
-  // Toggle state: "My Notebook" shows the dishes saved with the heart button.
-  const [notebookOpen, setNotebookOpen] = useState(false)
-  const saved = dishes.filter((d) => favoriteIds.includes(d.id))
+function ProfilePage({ profile, noteCount }) {
 
   return (
     <ProfileShell
@@ -53,49 +48,16 @@ function ProfilePage({ profile, favoriteIds, onToggleFavorite }) {
             >
               <i className="fa-regular fa-pen-to-square" /> Edit Profile Details
             </Link>
-            <button
-              type="button"
-              onClick={() => setNotebookOpen((open) => !open)}
-              aria-expanded={notebookOpen}
-              className="flex cursor-pointer items-center gap-2 rounded-full bg-cf-orange px-5 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-cf-orange-dark"
+            <Link
+              to="/notebook"
+              className="flex items-center gap-2 rounded-full bg-cf-orange px-5 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-cf-orange-dark"
             >
-              <i className="fa-solid fa-book-bookmark" /> My Notebook ({saved.length})
-            </button>
+              <i className="fa-solid fa-book-bookmark" /> My Notebook ({noteCount})
+            </Link>
           </div>
         </div>
       </div>
 
-      {notebookOpen && (
-        <div className="mt-8 rounded-2xl bg-cf-cream p-5">
-          <h2 className="mb-3 font-display text-xl font-bold">My Notebook</h2>
-          {saved.length === 0 ? (
-            <p className="text-xs text-cf-muted">
-              Nothing saved yet. Tap the heart on a dish in{' '}
-              <Link to="/dishes" className="font-semibold text-cf-orange hover:underline">Explore Dishes</Link> to add it here.
-            </p>
-          ) : (
-            <ul className="grid grid-cols-2 gap-3 max-[500px]:grid-cols-1">
-              {saved.map((dish) => (
-                <li key={dish.id} className="flex items-center gap-3 rounded-xl bg-white p-2.5">
-                  <img src={dish.image} alt="" className="h-14 w-14 rounded-lg object-cover" />
-                  <div className="min-w-0 flex-1">
-                    <p className="font-display text-base font-bold">{dish.name}</p>
-                    <p className="text-[10px] text-cf-muted">{dish.category}</p>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => onToggleFavorite(dish.id)}
-                    aria-label={`Remove ${dish.name} from notebook`}
-                    className="cursor-pointer px-2 text-cf-orange hover:text-cf-orange-dark"
-                  >
-                    <i className="fa-solid fa-trash-can text-xs" />
-                  </button>
-                </li>
-              ))}
-            </ul>
-          )}
-        </div>
-      )}
     </ProfileShell>
   )
 }

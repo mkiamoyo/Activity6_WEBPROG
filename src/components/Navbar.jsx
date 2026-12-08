@@ -7,6 +7,7 @@ const links = [
   { label: 'Home', to: '/home' },
   { label: 'Dishes', to: '/dishes' },
   { label: 'Surprise Me', to: '/surprise' },
+  { label: 'Notebook', to: '/notebook' },
 ]
 
 function Navbar({ favoritesCount, onShowFavorites, current }) {

@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import Logo from '../components/Logo'
-import NotificationBell from '../components/NotificationBell'
 import NoteCard from '../components/NoteCard'
 import NoteModal from '../components/NoteModal'
 import { Link } from '../components/Router'
@@ -31,7 +30,6 @@ function NotebookPage({ notes, onSaveNote, onDeleteNote }) {
             <Link to="/settings" title="Settings" aria-label="Settings" className="flex h-10 w-10 items-center justify-center hover:text-cf-orange">
               <i className="fa-solid fa-gear" />
             </Link>
-            <NotificationBell variant="alert" />
           </div>
         </header>
 

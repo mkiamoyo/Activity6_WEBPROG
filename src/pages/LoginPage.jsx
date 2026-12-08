@@ -21,7 +21,7 @@ function LoginPage() {
   return (
     <AuthLayout image="/img/choice-2.jpg">
       <div className="rounded-[19px] bg-white px-9 py-9 text-center shadow-xl max-[500px]:px-6">
-        <p className="font-display text-lg text-cf-olive-dark">Good day</p>
+        <p className="font-display text-lg text-cf-olive-dark">Good day!</p>
         <h2 className="mb-6 font-display text-[34px] font-extrabold leading-tight">
           Your food,
           <br />

@@ -1,4 +1,4 @@
-// homeLabel: shows a tiny superscript "Home" after the wordmark (used on the Notebook page).
+// homeLabel: shows a tiny superscript "Home" after the wordmark (used on every header logo that links home).
 function Logo({ size = 'md', homeLabel = false }) {
   const text = size === 'lg' ? 'text-[27px] font-extrabold' : 'text-[22px] font-bold'
   return (

@@ -7,9 +7,8 @@ function AuthLayout({ image, overlay = 0.48, children }) {
     <div className="min-h-screen bg-[#1e1e1e] p-1.5">
       <div className="flex min-h-[calc(100vh-12px)] flex-col overflow-hidden border border-[#333] bg-cf-cream">
         <header className="flex h-[78px] items-center bg-white px-5 max-[500px]:px-3">
-          <Link to="/" className="flex items-center gap-2">
-            <Logo />
-            <span className="ml-2 text-sm text-cf-brown">Home</span>
+          <Link to="/" aria-label="CraveFinds home">
+            <Logo homeLabel />
           </Link>
         </header>
         <main className="relative flex flex-1 items-center justify-center px-4 py-10">

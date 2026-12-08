@@ -11,7 +11,7 @@ function SettingsShell({ children, backTo }) {
         {/* white bar: the logo has a plain white background, icons stay the same */}
         <header className="flex items-center justify-between bg-white px-10 py-1 text-cf-brown max-[500px]:px-3.5">
           <Link to="/home" aria-label="CraveFinds home">
-            <Logo />
+            <Logo homeLabel />
           </Link>
           <div className="flex items-center gap-3 text-[21px]">
             <Link to="/profile" title="Profile" aria-label="Profile" className="hover:text-cf-orange">

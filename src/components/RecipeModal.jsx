@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import FavoriteButton from './FavoriteButton'
+import VideoPlayer from './VideoPlayer'
 
 function RecipeModal({ dish, isFavorite, onToggleFavorite, onClose }) {
   // Close with the Escape key and stop the page behind from scrolling.
@@ -62,6 +63,9 @@ function RecipeModal({ dish, isFavorite, onToggleFavorite, onClose }) {
               <li key={step}>{step}</li>
             ))}
           </ol>
+
+          {/* key resets the player when a different dish is opened */}
+          {dish.videoId && <VideoPlayer key={dish.videoId} videoId={dish.videoId} title={dish.videoTitle} />}
         </div>
       </div>
     </div>

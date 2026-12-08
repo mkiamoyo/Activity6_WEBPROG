@@ -1,4 +1,5 @@
 import Logo from './Logo'
+import Newsletter from './Newsletter'
 
 function Footer({ links }) {
   return (
@@ -9,6 +10,8 @@ function Footer({ links }) {
       <p className="mb-5 mt-3 text-[11px] text-cf-muted">
         Discover something delicious, one craving at a time.
       </p>
+
+      <Newsletter />
 
       <div className="mb-8 flex flex-wrap justify-center gap-[30px] max-[500px]:gap-[18px]">
         {links.map((link) => (

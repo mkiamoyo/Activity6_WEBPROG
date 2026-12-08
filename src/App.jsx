@@ -4,6 +4,7 @@ import Hero from './components/Hero'
 import SectionHeading from './components/SectionHeading'
 import CategoryCard from './components/CategoryCard'
 import DishExplorer from './components/DishExplorer'
+import SurpriseMe from './components/SurpriseMe'
 import RecipeModal from './components/RecipeModal'
 import Footer from './components/Footer'
 import { dishes } from './data/dishes'
@@ -94,6 +95,8 @@ function App() {
           onToggleFavorite={toggleFavorite}
           onOpenDish={setActiveDish}
         />
+
+        <SurpriseMe dishes={dishes} onOpenDish={setActiveDish} />
       </main>
 
       <Footer links={footerLinks} />

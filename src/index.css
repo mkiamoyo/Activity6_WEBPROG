@@ -1,0 +1,32 @@
+@import "tailwindcss";
+
+/* CraveFinds design tokens (taken from the USERDES bootstrap-theme.css) */
+@theme {
+  --color-cf-brown: #302a25;
+  --color-cf-orange: #d56b43;
+  --color-cf-orange-dark: #b95331;
+  --color-cf-olive: #a6bb67;
+  --color-cf-olive-dark: #83964f;
+  --color-cf-olive-soft: #edf0de;
+  --color-cf-cream: #f8f1df;
+  --color-cf-sand: #f0e8d7;
+  --color-cf-muted: #82796f;
+
+  --font-display: "Fraunces", serif;
+  --font-sans: "Poppins", sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 75px;
+  }
+
+  body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    font-family: var(--font-sans);
+    background: var(--color-cf-cream);
+    color: var(--color-cf-brown);
+  }
+}

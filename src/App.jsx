@@ -21,7 +21,7 @@ const defaultProfile = {
   bio: 'A college student surviving on a budget & cravings.',
   email: 'maevehanaserenearmstrong@email.com',
   phone: '+63 990 657 2006',
-  photo: '/img/profile.jpg',
+  photo: '/img/profile.png',
 }
 
 function App() {

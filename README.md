@@ -17,6 +17,21 @@ npm run build    # production build in dist/
 - Tailwind CSS v4 via `@tailwindcss/vite` (design tokens live in `src/index.css`)
 - Font Awesome icons + Google Fonts loaded in `index.html`
 
+## Pages / routes (`src/pages/`)
+Routing uses a tiny History-API router (`src/components/Router.jsx`: `Link`, `navigate`, `useLocation`), so no extra dependency is needed.
+
+| Route | Page (original USERDES file) |
+|---|---|
+| `/` | LandingPage (landingpage.html) |
+| `/login`, `/signup`, `/forgot-password` | Auth pages (login / signup / forgotpassword.html) |
+| `/home` | HomePage (homepage.html) |
+| `/dishes?category=Pasta` | DishesPage (dishes, maindishes, pasta, desserts, drinks.html) |
+| `/surprise` | SurprisePage (surpriseme.html) |
+| `/profile`, `/profile/edit` | ProfilePage, EditProfilePage |
+| `/settings`, `/settings/security`, `/settings/communications`, `/settings/ads` | Settings pages |
+
+Demo notes: any non-empty login works; the forgot-password verification code is `1234` (3 wrong tries show the "Too Much Attempt" screen).
+
 ## Components (`src/components/`)
 | Component | Props it receives | Purpose |
 |---|---|---|
@@ -43,3 +58,6 @@ They are rendered with `.map()` and a unique `key` (the dish `id`) in `DishExplo
 5. **Controlled newsletter form** with validation in `Newsletter`.
 6. **Surprise Me** random pick with a rolling state.
 7. Recipe modal open/close (`activeDish`).
+8. Login / signup / edit-profile / security forms with validation, a multi-step forgot-password flow,
+   settings toggle switches, profile "My Notebook" (shows saved dishes) and notification bell dropdown.
+Favorites and the profile are lifted to `App.jsx` so every page shares them.
